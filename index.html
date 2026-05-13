@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>CLIMA NEXUS — Meteorologia Quântica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div id="weather-layer"></div>
+    <div class="grid-overlay"></div>
+
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-label">// SISTEMA METEOROLÓGICO QUÂNTICO</span>
+                <span class="logo-title">CLIMA NEXUS</span>
+                <span class="logo-title">ROBSON & IA</span>
+            </div>
+            <div class="header-right">
+                <div class="unit-toggle">
+                    <button class="unit-btn active" id="btn-c" onclick="setUnit('C')">°C</button>
+                    <button class="unit-btn" id="btn-f" onclick="setUnit('F')">°F</button>
+                </div>
+                <button class="geo-btn" onclick="getGeoLocation()" title="Detectar localização">⊕</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-tagline">// INTERFACE DE DADOS ATMOSFÉRICOS v4.2.0</div>
+            <h1 class="hero-title">Meteorologia em<br>Escala Planetária</h1>
+            <p class="hero-sub">Dados em tempo real · Precisão quântica · Cobertura global</p>
+        </section>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="search-input"
+                    placeholder="Digite qualquer cidade do planeta..."
+                    onkeydown="if(event.key==='Enter') fetchWeather()" autocomplete="off" />
+                <button class="search-btn" onclick="fetchWeather()">◈ SCAN</button>
+            </div>
+        </div>
+
+        <div class="history" id="history-pills"></div>
+
+        <div id="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">ESCANEANDO ATMOSFERA...</div>
+        </div>
+
+        <div id="error-msg"></div>
+
+        <div id="result">
+            <div class="main-card" id="main-card">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+                <div class="scan-line"></div>
+
+                <div class="card-left">
+                    <div class="location-name" id="r-city">—</div>
+                    <div class="location-country" id="r-country">—</div>
+                    <div class="local-time" id="r-time">—</div>
+                    <div class="temp-display">
+                        <div class="temp-value" id="r-temp">—</div>
+                        <div class="temp-unit-sup" id="r-unit-sup">°C</div>
+                    </div>
+                    <div class="condition-text" id="r-condition">—</div>
+                    <div class="feels-like" id="r-feels">SENSAÇÃO TÉRMICA: —</div>
+                </div>
+                <div class="weather-icon-large" id="r-icon">🌐</div>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">💧</span>
+                    <div class="stat-label">UMIDADE</div>
+                    <div class="stat-value" id="r-humidity">—</div>
+                    <div class="stat-sub">Relativa do ar</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🌬</span>
+                    <div class="stat-label">VENTO</div>
+                    <div class="stat-value" id="r-wind">—</div>
+                    <div class="stat-sub" id="r-wind-dir">—</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🔵</span>
+                    <div class="stat-label">PRESSÃO</div>
+                    <div class="stat-value" id="r-pressure">—</div>
+                    <div class="stat-sub">hPa</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">👁</span>
+                    <div class="stat-label">VISIBILIDADE</div>
+                    <div class="stat-value" id="r-visibility">—</div>
+                    <div class="stat-sub">Quilômetros</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">☁</span>
+                    <div class="stat-label">NEBULOSIDADE</div>
+                    <div class="stat-value" id="r-clouds">—</div>
+                    <div class="stat-sub">Cobertura</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🌡</span>
+                    <div class="stat-label">PONTO DE ORVALHO</div>
+                    <div class="stat-value" id="r-dew">—</div>
+                    <div class="stat-sub">Temperatura</div>
+                </div>
+            </div>
+
+            <div class="sun-row">
+                <div class="stat-card">
+                    <span class="stat-icon">🌅</span>
+                    <div class="stat-label">NASCER DO SOL</div>
+                    <div class="stat-value" id="r-sunrise">—</div>
+                    <div class="stat-sub">Hora local</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🌇</span>
+                    <div class="stat-label">PÔR DO SOL</div>
+                    <div class="stat-value" id="r-sunset">—</div>
+                    <div class="stat-sub">Hora local</div>
+                </div>
+            </div>
+
+            <div class="map-card" id="map-card">
+                <div class="map-label">// LOCALIZAÇÃO GEOESPACIAL</div>
+                <iframe id="map-frame" title="Mapa"></iframe>
+            </div>
+        </div>
+
+        <footer>CLIMA NEXUS © 2100 — DADOS VIA OPENWEATHERMAP — LATÊNCIA QUÂNTICA &lt;50ms</footer>
+    </div>
+
+    <div class="notif" id="notif"></div>
+
+</body>
+<script src="./script.js"></script>
+</html>
